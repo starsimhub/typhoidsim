@@ -67,29 +67,33 @@ def test_shedding_reduction():
     return sim1
 
 
-def make_sim_with_acute_screening(screen_coverage=1.0, test_sensitivity=1.0, seed=2):
+def make_sim_with_acute_screening(screen_coverage=1.0, test_sensitivity=1.0, seed=2, n_agents=10_000, dur=2):
     """ Screen everyone (or a share) as they become acute, in a sim with transmission """
-    pars = sc.objdict(start=2000, dur=ss.years(2), dt=ss.days(1), n_agents=10_000, rand_seed=seed, verbose=False)
+    pars = sc.objdict(start=2000, dur=ss.years(dur), dt=ss.days(1), n_agents=n_agents, rand_seed=seed, verbose=False)
     typhoid = ty.Typhoid(init_prev=0.1, p_death=0.0)
     screening = make_screening(screen_coverage, test_sensitivity, typhoid)
     return ss.Sim(pars=pars, diseases=typhoid, interventions=screening, networks=ss.RandomNet(n_contacts=1))
 
 
 def test_screening():
-    """ Everyone who becomes acute is screened and tests positive; and with coverage and sensitivity below 1, the shares are as given """
+    """ Everyone who becomes acute is screened and tests positive """
     sim0 = make_sim_with_acute_screening().run()
     acute = sim0.results.typhoid['onset.acute'].sum()
     res = sim0.results.screening
     assert acute > 0
     assert acute == res.delivered.sum() == res.positive.sum()
+    return sim0
 
-    # Averaged over several seeds, to reduce the noise
-    n_runs = 8
+
+def test_screening_shares():
+    """ With coverage and sensitivity below 1, the shares screened and testing positive are as given """
+    # Averaged over several seeds, to reduce the noise: about 15,000 acute cases in all, so 10% is about 8 SDs
+    n_runs = 2
     coverage = 0.5
     sensitivity = 0.6
     tested, positive, acute = 0.0, 0.0, 0.0
     for seed in range(n_runs):
-        sim = make_sim_with_acute_screening(screen_coverage=coverage, test_sensitivity=sensitivity, seed=seed).run()
+        sim = make_sim_with_acute_screening(screen_coverage=coverage, test_sensitivity=sensitivity, seed=seed, n_agents=40_000, dur=1).run() # Most of the acute cases are in the first year
         tested += sim.results.screening.delivered.sum()
         positive += sim.results.screening.positive.sum()
         acute += sim.results.typhoid['onset.acute'].sum()
@@ -129,5 +133,6 @@ if __name__ == '__main__':
     test_wash_behavior_change()
     test_shedding_reduction()
     test_screening()
+    test_screening_shares()
     test_acute_treatment()
     T.toc()

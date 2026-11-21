@@ -75,8 +75,8 @@ def test_baseline():
     return new
 
 
-def test_benchmark(do_save=False, repeats=1, verbose=True):
-    """ Compare benchmark performance """
+def test_benchmark(do_save=False, repeats=1, cpu_repeats=5, verbose=True):
+    """ Compare benchmark performance (update_baseline uses more repeats, for the saved benchmark) """
 
     if verbose: print('Running benchmark...')
     try:
@@ -99,7 +99,7 @@ def test_benchmark(do_save=False, repeats=1, verbose=True):
         Greater than 1 implies better performance than the reference CPU,
         less than 1 implies lower performance.
         """
-        local_baseline_performance = ty.test_cpu_performance()
+        local_baseline_performance = ty.test_cpu_performance(bl_repeats=cpu_repeats)
         ratio = reference / local_baseline_performance
         return ratio
 

@@ -255,10 +255,9 @@ def load_age_dist_un(csv_file='un_pop_dist_bylocation.csv'):
     return un_data
 
 
-def test_cpu_performance():
-    """ Normalize performance across CPUs """
+def test_cpu_performance(bl_repeats=50):
+    """ Normalize performance across CPUs; the time is the fastest of bl_repeats """
     t_bls = []
-    bl_repeats = 50
     n_outer = 10
     n_inner = 1e6
     for r in range(bl_repeats):
