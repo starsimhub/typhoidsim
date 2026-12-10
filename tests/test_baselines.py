@@ -70,7 +70,7 @@ def test_baseline():
     new.run()
 
     # Compute the comparison
-    ss.debugtools.diff_sims(old, new, die=True)
+    ss.diff_sims(old, new, die=True)
 
     return new
 
