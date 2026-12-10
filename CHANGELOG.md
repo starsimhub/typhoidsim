@@ -13,6 +13,14 @@ All notable changes to the codebase are documented in this file. Changes that ma
 - Removed: `ty.EnvironmentalPool`; `ty.Pattern` and `ty.StateVariable` (write a Python function of the sim instead); the products (`ty.typhoid_vaccine`, `ty.blocking_vaccine`, `ty.typhoid_test`, `ty.infectiousness_redux`, `ty.infectiousness_clearence`); `ty.routine_acute_screening`, `ty.infection_clearence`, and the environmental interventions (`ty.shedding_reduction`, `ty.behavioral_change`, `ty.environmental_cleanup`, `ty.environmental_exposure_reduction`, `ty.environmental_seasonality`, `ty.environmental_trapezoidal_modulation`); the calibration helpers (`ty.euclidean`, `ty.weighted_euclidean`, `ty.normalized_median_absolute_error`, `ty.calib_to_df`); `ty.states_consistency_monitor`, `ty.histograms_by_age_sex_monitor`, and `ty.histogram_by_vaccination_status`; and `ty.plot_sim` and `ty.plot_calib` (use `sim.plot()` and `fit.plot()`).
 - *Regression information*: The move to Starsim v4 changes the random number streams, so results agree with v3 results statistically, not exactly. A sim with no network now has contact transmission (by homogeneous mixing); use `ty.Typhoid(exposure2contact_rate=0)` for none.
 
+## Version 1.0.1 (2026-11-01)
+- Require Starsim 3.3.1 or later, which added `ss.uids.concatenate()`, and below 4 (`starsim>=3.3.1,<4`), since this version does not run on Starsim 4.
+- Updated for Starsim 3.7, which no longer allows `float()` on an `ss.TimePar`: durations and timeline values now use `.years`. Results are unchanged for a given Starsim version when `dt` is in years.
+- Fixed the Sciris interlinks URL in the docs, and changed `dt` in the vaccination and interventions tutorials to 1/52 so routine delivery can find the start and end years on the timestep grid.
+- `test_base_test` now compares against the realized initial prevalence, since `init_prev` only applies to agents who are susceptible at t=0.
+- Regenerated `tests/baseline.json` under Starsim 3.7.2.
+- *Regression information*: The new baseline differs because `ss.RandomNet` changed in Starsim 3.5 and 3.6, not because of any change here: in the baseline sim, cumulative infections are 11.5% lower than under Starsim 3.4. To recover the previous network behavior, use `ss.RandomExactNet`.
+
 
 ## Version 1.0.0 (2026-06-07)
 - Ported the codebase from Starsim v2.3 to Starsim v3.
