@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -79,14 +79,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-22d2312ad071e8fa44f92f97f53ffa5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d99eeec61b415bb814a39fd6aef88477.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -557,20 +557,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="typhoidsim.utils_math.asym_trapezoidal" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.asym_trapezoidal">asym_trapezoidal</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>utils_math.asym_trapezoidal(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">asym_trapezoidal</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    x,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    period<span class="op">=</span><span class="fl">365.0</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    peak_start_doy<span class="op">=</span><span class="fl">45.0</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    ramp_up_dur<span class="op">=</span><span class="fl">15.0</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    ramp_dw_dur<span class="op">=</span><span class="fl">25.0</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    cutoff_dur<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    max_amp<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">period</span><span class="op">=</span><span class="fl">365.0</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">peak_start_doy</span><span class="op">=</span><span class="fl">45.0</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">ramp_up_dur</span><span class="op">=</span><span class="fl">15.0</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">ramp_dw_dur</span><span class="op">=</span><span class="fl">25.0</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">cutoff_dur</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">max_amp</span><span class="op">=</span><span class="fl">1.0</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Specify an asymmetric trapezoidal ‘wave’ profile like the one used in Gauld et al 2018 and Kraay et al 2024. Args: x (array-like): The array of x values at which the function is evaluated, usually time (in days). period (float): The period, in days, over which the seasonal pattern repeats. peak_start_doy (float): The day of the year (doy) at which the environmental exposure reaches its peak/plateau. ramp_up_dur (float): Duration, in days, of the period over which the environmental exposure route increases seasonally. ramp_dw_dur (float): Duration, in days, of the period over which the environmental exposure route descreases seasonally. cutoff_dur (float): Duration, in days, in which environmental exposure halts during the low season max_amp (float): usually a number between 0 and 1 with the maximum modulating scaling factor of exposure to the environment Returns: (ndarray): An array of values corresponding to the input asym_trapezoidal(x) values.</p>
 </section>
 <section id="typhoidsim.utils_math.box_gamma" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.box_gamma">box_gamma</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>utils_math.box_gamma(x, start, box_duration, shape, rate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">box_gamma</span>(x, start, box_duration, shape, rate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Generate a time signal which is 0 up to a ‘start’ time; 1 from ‘start’ until ‘start + box_duration’, and from ‘start + box_duration’ decays as a gamma function.</p>
 <p>Reverts to box exponential if shape = 1, where rate = 1/dur</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
@@ -621,6 +621,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="returns" class="level4 doc-section doc-section-returns">
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 70%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -640,7 +645,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="typhoidsim.utils_math.double_sigmoid_exp" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.double_sigmoid_exp">double_sigmoid_exp</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>utils_math.double_sigmoid_exp(x, l1, l2, l3, x_12, x_23, s12, s23)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">double_sigmoid_exp</span>(x, l1, l2, l3, x_12, x_23, s12, s23)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate a stair-like function with 3 steps using two exponential sigmoid functions.</p>
 <p>This function simulates a stair-like characteristic with 3 steps (l1, l2, l3). The transition from l1 to l2 occurs around the point x_12, and from l2 to l3 around point x_23.</p>
 <p>The steepness between any two levels is governed independently by s12 and s23 respectively.</p>
@@ -666,19 +671,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>l1, l2, l3</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
 <td>y-levels for each step.</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>x_12, x_23</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
 <td>x-points that indicate halfway between two levels.</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>s12, s23</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
 <td>Steepness of the curve between l1 and l2, and l2 and l3,</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -686,6 +691,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="returns-1" class="level4 doc-section doc-section-returns">
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-1">Returns</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 72%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -705,7 +715,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="typhoidsim.utils_math.double_sigmoid_tanh" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.double_sigmoid_tanh">double_sigmoid_tanh</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>utils_math.double_sigmoid_tanh(x, l1, l2, l3, x_12, x_23, s<span class="op">=</span><span class="fl">1.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">double_sigmoid_tanh</span>(x, l1, l2, l3, x_12, x_23, <span class="va">s</span><span class="op">=</span><span class="fl">1.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This function simulates a stair-like function with 3 steps (l1, l2, l3), using a single specified steepness value (s) for the hyperbolic tangent.</p>
 <p>l1&gt; l2 &gt; l3 or l1 &lt; l2 &lt; l3</p>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
@@ -730,13 +740,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>l1, l2, l3</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
 <td>y-levels for each step.</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>x_12, x_23</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
 <td>x-points that indicate halfway between two levels.</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>s</td>
@@ -750,6 +760,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="returns-2" class="level4 doc-section doc-section-returns">
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-2">Returns</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 47%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -779,7 +794,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="typhoidsim.utils_math.gompertz_dfun" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.gompertz_dfun">gompertz_dfun</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>utils_math.gompertz_dfun(x, a, b, c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">gompertz_dfun</span>(x, a, b, c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the derivative of the Gompertz function with respect to x for a given set of parameters.</p>
 <p>This function is used in ecology for modelling ageing processes.</p>
 <p>The derivative of the Gompertz function is defined as: f’(x) = a * b * c * exp(-(b / exp(c * x)) - c * x)</p>
@@ -790,7 +805,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <colgroup>
 <col style="width: 8%">
 <col style="width: 22%">
-<col style="width: 69%">
+<col style="width: 67%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -811,7 +826,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="typhoidsim.utils_math.gompertz_fun" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.gompertz_fun">gompertz_fun</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>utils_math.gompertz_fun(x, a, b, c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">gompertz_fun</span>(x, a, b, c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the Gompertz function for a given set of parameters. This function is used for describing mortality and ageing-like processes.</p>
 <p>See: https://en.wikipedia.org/wiki/Gompertz_function</p>
 <p>The Gompertz function is defined as: f(x) = a * exp(-b * exp(-c * x))</p>
@@ -820,9 +835,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-4">Returns</h4>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 8%">
+<col style="width: 9%">
 <col style="width: 24%">
-<col style="width: 67%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -848,7 +863,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="typhoidsim.utils_math.sigmoid" class="level3">
 <h3 class="anchored" data-anchor-id="typhoidsim.utils_math.sigmoid">sigmoid</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>utils_math.sigmoid(x, max_x, slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>utils_math.<span class="fu">sigmoid</span>(x, max_x, slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute a sigmoid-like function. The range of x is between [0, max_x]. The values of returned by the function are always between 0-1, as they often represent probabilities.</p>
 <p>This function is used in the age-based exposure mechanism in typhoid.</p>
 <section id="parameters-3" class="level4 doc-section doc-section-parameters">
@@ -888,9 +903,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns-5">Returns</h4>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 4%">
+<col style="width: 5%">
 <col style="width: 13%">
-<col style="width: 82%">
+<col style="width: 80%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1037,6 +1052,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1053,6 +1090,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

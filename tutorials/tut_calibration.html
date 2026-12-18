@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-22d2312ad071e8fa44f92f97f53ffa5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d99eeec61b415bb814a39fd6aef88477.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -490,38 +490,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>define which parameters and which parameter ranges we want to test</li>
 <li>run the calibration</li>
 </ul>
-<div id="7d3bf5dc" class="cell" data-execution_count="1">
+<div id="0d43cd68" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> typhoidsim <span class="im">as</span> ty</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We first make a function that will create a Sim object with the ingredients we believe explain our data, and over a span of time that matches that of our data. Inside this function you will see that we have wrapped the basic setup seen in many of the other tutorials. To keep this example simple and quick, there is no transmission (<code>exposure2contact_rate=0, teer=0</code>): the number infected is those infected at the start, until they recover, plus the chronic carriers, who stay infected.</p>
 <p>The parameters to calibrate are given as <code>ss.par()</code> with the range to explore (<code>bounds</code>), and the value to start from. Here, the initial prevalence <code>init_prev</code> and the probability of becoming a chronic carrier given gallstones, <code>p_cpg</code>.</p>
-<div id="48676dcf" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim(init_prev<span class="op">=</span>ss.par(<span class="fl">0.05</span>, bounds<span class="op">=</span>[<span class="fl">0.001</span>, <span class="fl">0.1</span>]), p_cpg<span class="op">=</span>ss.par(<span class="fl">0.05</span>, bounds<span class="op">=</span>[<span class="fl">0.05</span>, <span class="fl">0.4</span>]), data<span class="op">=</span><span class="va">None</span>, rand_seed<span class="op">=</span><span class="dv">1</span>):</span>
+<div id="aed172a6" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">make_sim</span>(<span class="va">init_prev</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.05</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.001</span>, <span class="fl">0.1</span>]), <span class="va">p_cpg</span><span class="op">=</span>ss.<span class="fu">par</span>(<span class="fl">0.05</span>, <span class="va">bounds</span><span class="op">=</span>[<span class="fl">0.05</span>, <span class="fl">0.4</span>]), <span class="va">data</span><span class="op">=</span><span class="va">None</span>, <span class="va">rand_seed</span><span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        start    <span class="op">=</span> <span class="dv">1982</span>,          <span class="co"># Starting year</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        dur      <span class="op">=</span> ss.years(<span class="dv">9</span>),   <span class="co"># Duration of the simulation</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        dt       <span class="op">=</span> ss.weeks(<span class="dv">1</span>),   <span class="co"># Timestep of 1 week</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        verbose  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        rand_seed <span class="op">=</span> rand_seed,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">start</span>    <span class="op">=</span> <span class="dv">1982</span>,          <span class="co"># Starting year</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">dur</span>      <span class="op">=</span> ss.<span class="fu">years</span>(<span class="dv">9</span>),   <span class="co"># Duration of the simulation</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">dt</span>       <span class="op">=</span> ss.<span class="fu">weeks</span>(<span class="dv">1</span>),   <span class="co"># Timestep of 1 week</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">verbose</span>  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">rand_seed</span> <span class="op">=</span> rand_seed,</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    typhoid <span class="op">=</span> ty.Typhoid(init_prev<span class="op">=</span>init_prev, p_cpg<span class="op">=</span>p_cpg, exposure2contact_rate<span class="op">=</span><span class="dv">0</span>, teer<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    ppl <span class="op">=</span> ss.People(<span class="dv">10_000</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    typhoid <span class="op">=</span> ty.<span class="fu">Typhoid</span>(<span class="va">init_prev</span><span class="op">=</span>init_prev, <span class="va">p_cpg</span><span class="op">=</span>p_cpg, <span class="va">exposure2contact_rate</span><span class="op">=</span><span class="dv">0</span>, <span class="va">teer</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    ppl <span class="op">=</span> ss.<span class="fu">People</span>(<span class="dv">10_000</span>)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> ss.Sim(</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        pars<span class="op">=</span>pars,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        people<span class="op">=</span>ppl,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        diseases<span class="op">=</span>typhoid,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>data, <span class="co"># The data to fit to</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> ss.<span class="fu">Sim</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">pars</span><span class="op">=</span>pars,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">people</span><span class="op">=</span>ppl,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">diseases</span><span class="op">=</span>typhoid,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">data</span><span class="op">=</span>data, <span class="co"># The data to fit to</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We usually have some data we’d like to fit the model to. The data below is simulated data using specific values for <code>init_prev</code> (0.01) and <code>p_cpg</code> (0.35). The simplest way to pass data for a calibration is in the form of a dataframe with a <code>date</code> column and columns named like the results of the <code>Sim</code>, for instance <code>typhoid.infected</code>, the number infected. <code>sim.to_synthetic_data()</code> makes such a dataframe from a sim.</p>
-<div id="8bed5ee2" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> make_sim(init_prev<span class="op">=</span><span class="fl">0.01</span>, p_cpg<span class="op">=</span><span class="fl">0.35</span>, rand_seed<span class="op">=</span><span class="dv">2</span>).run()</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> truth.to_synthetic_data(<span class="st">'typhoid.infected'</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>data.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a4fecb46" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> <span class="fu">make_sim</span>(<span class="va">init_prev</span><span class="op">=</span><span class="fl">0.01</span>, <span class="va">p_cpg</span><span class="op">=</span><span class="fl">0.35</span>, <span class="va">rand_seed</span><span class="op">=</span><span class="dv">2</span>).<span class="fu">run</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> truth.<span class="fu">to_synthetic_data</span>(<span class="st">'typhoid.infected'</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>data.<span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
@@ -567,14 +567,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now we put all the elements together: the sim with the data, calibrated with <code>sim.fit()</code>, which uses <a href="https://optuna.org/">Optuna</a> to search the parameter ranges for the values whose results best match the data.</p>
-<div id="e26149b8" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_sim(data<span class="op">=</span>data)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.fit(method<span class="op">=</span>ss.fitting.method(<span class="st">'optuna'</span>, n_trials<span class="op">=</span><span class="dv">60</span>, workers<span class="op">=</span><span class="dv">4</span>), verbose<span class="op">=</span><span class="dv">0</span>) <span class="co"># The trials run in parallel</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fit.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5cb0c091" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> <span class="fu">make_sim</span>(<span class="va">data</span><span class="op">=</span>data)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">fit</span>(<span class="va">method</span><span class="op">=</span>ss.fitting.<span class="fu">method</span>(<span class="st">'optuna'</span>, <span class="va">n_trials</span><span class="op">=</span><span class="dv">60</span>, <span class="va">workers</span><span class="op">=</span><span class="dv">4</span>), <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>) <span class="co"># The trials run in parallel</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">summarize</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fitted 2 parameter(s) by optuna, with 60 evaluations
-Loss of one run: 1.069 before, 0.6889 after
-Not converged: the best score improved by 3.9% over the last quarter of the 60 trials; try more trials (n_trials=)
+Loss of one run: 1.069 before, 0.8369 after
+Converged: the best score improved by 0.8% over the last quarter of the 60 trials
 spread_lower and spread_upper: the range of the best 10% of the trials, an indication of the uncertainty only, not an interval</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -599,21 +599,21 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 <th data-quarto-table-cell-role="th">0</th>
 <td>p_cpg</td>
 <td>0.05</td>
-<td>0.192004</td>
+<td>0.217126</td>
 <td>0.050</td>
 <td>0.4</td>
-<td>0.136590</td>
-<td>0.218035</td>
+<td>0.068128</td>
+<td>0.266184</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>init_prev</td>
 <td>0.05</td>
-<td>0.011123</td>
+<td>0.010996</td>
 <td>0.001</td>
 <td>0.1</td>
-<td>0.009257</td>
-<td>0.011123</td>
+<td>0.007376</td>
+<td>0.010996</td>
 </tr>
 </tbody>
 </table>
@@ -621,8 +621,8 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 </div>
 </div>
-<div id="c28bc735" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit.plot()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e9e1b699" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">plot</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -632,10 +632,10 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
 </div>
 </div>
 <p>The calibrated parameters are in <code>fit.pars</code>:</p>
-<div id="43e4ac17" class="cell" data-execution_count="6">
+<div id="f77cea93" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fit.pars</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>sc.obj(p_cpg=0.1920044294088713, init_prev=0.01112330314001428)</code></pre>
+<pre><code>sc.obj(p_cpg=0.21712564666588513, init_prev=0.010995569298896342)</code></pre>
 </div>
 </div>
 
@@ -764,6 +764,28 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -780,6 +802,9 @@ spread_lower and spread_upper: the range of the best 10% of the trials, an indic
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

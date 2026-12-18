@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-22d2312ad071e8fa44f92f97f53ffa5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c6cdd28bb455fb2e53e8d7b125ba43e9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d99eeec61b415bb814a39fd6aef88477.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2e21e4715384cbcb53dbd3c234a9a9dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -487,38 +487,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>An individual’s dose through long-cycle transmission in the model is attenuated or amplified by a mechanism for seasonality. Seasonality can represent an attenuation of the likely constant shedding of individuals into the long-cycle vehicle; a temperature-dependent growth in the level of CFUs in the environmental pool; changes to the rates of decay or removal of CFU from the environment; or any other method of seasonal forcing.</p>
-<p>Here, seasonal bacterial growth adds CFUs to the environment from outside the model, 1 million a day on average, from none to 2 million and back twice a year: <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a> adds an <code>ss.seasonal()</code> amount to the shedding into the environment. A parameter of the disease can be seasonal instead, e.g.&nbsp;<code>ty.Typhoid(shedding_rate=ss.seasonal(mean=ss.perday(1.0), amplitude=0.9, peak='January'))</code> (or <code>decay_rate</code>, or <code>teer</code>).</p>
-<div id="3675ac6d" class="cell" data-execution_count="1">
+<p>Here, seasonal bacterial growth adds CFUs to the environment from outside the model, 1 million a day on average, from none to 2 million and back twice a year: <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a> adds an <code>ss.seasonal()</code> amount to the shedding into the environment. A parameter of the disease can be seasonal instead, e.g.&nbsp;<a href="../api/typhoid.html#typhoidsim.typhoid.Typhoid" title="0"><code>ty.Typhoid(shedding_rate=ss.seasonal(mean=ss.perday(1.0), amplitude=0.9, peak='January'))</code></a> (or <code>decay_rate</code>, or <code>teer</code>).</p>
+<div id="55d602a2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> typhoidsim <span class="im">as</span> ty</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define high-level simulation parameters</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    start    <span class="op">=</span> <span class="dv">2000</span>,          <span class="co"># Starting year</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    dur      <span class="op">=</span> ss.years(<span class="dv">10</span>),  <span class="co"># Duration of the simulation</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    dt       <span class="op">=</span> ss.days(<span class="dv">1</span>),    <span class="co"># Timestep of 1 day</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    verbose  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span>    <span class="op">=</span> <span class="dv">2000</span>,          <span class="co"># Starting year</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">dur</span>      <span class="op">=</span> ss.<span class="fu">years</span>(<span class="dv">10</span>),  <span class="co"># Duration of the simulation</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">dt</span>       <span class="op">=</span> ss.<span class="fu">days</span>(<span class="dv">1</span>),    <span class="co"># Timestep of 1 day</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span>  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The population</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ppl <span class="op">=</span> ss.People(<span class="dv">10_000</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ppl <span class="op">=</span> ss.<span class="fu">People</span>(<span class="dv">10_000</span>)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># The disease, with reduced protection per infection `tppi`, and transmission only through the environment</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>typhoid <span class="op">=</span> ty.Typhoid(tppi<span class="op">=</span><span class="fl">0.1</span>, exposure2contact_rate<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>typhoid <span class="op">=</span> ty.<span class="fu">Typhoid</span>(<span class="va">tppi</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">exposure2contact_rate</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Bacterial growth adds CFUs to the environment (long cycle CCVT), in a cycle of half a year</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>growth <span class="op">=</span> ss.seasonal(mean<span class="op">=</span>ss.perday(<span class="fl">1e6</span>), amplitude<span class="op">=</span><span class="fl">1.0</span>, period<span class="op">=</span>ss.years(<span class="fl">0.5</span>))</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>bacterial_growth <span class="op">=</span> ss.modify(typhoid.shedding, add<span class="op">=</span>growth, name<span class="op">=</span><span class="st">'bacterial_growth'</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>growth <span class="op">=</span> ss.<span class="fu">seasonal</span>(<span class="va">mean</span><span class="op">=</span>ss.<span class="fu">perday</span>(<span class="fl">1e6</span>), <span class="va">amplitude</span><span class="op">=</span><span class="fl">1.0</span>, <span class="va">period</span><span class="op">=</span>ss.<span class="fu">years</span>(<span class="fl">0.5</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>bacterial_growth <span class="op">=</span> ss.<span class="fu">modify</span>(typhoid.shedding, <span class="va">add</span><span class="op">=</span>growth, <span class="va">name</span><span class="op">=</span><span class="st">'bacterial_growth'</span>)</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> ss.Sim(</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span>pars,</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    people<span class="op">=</span>ppl,</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>typhoid,</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>bacterial_growth,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> ss.<span class="fu">Sim</span>(</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span>pars,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="va">people</span><span class="op">=</span>ppl,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>typhoid,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>bacterial_growth,</span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>sim.plot(<span class="st">'typhoid_cfu'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="st">'typhoid_cfu'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -530,44 +530,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="attenuate-the-level-of-exposure-by-reducing-the-shedding-rate-into-the-environment" class="level3">
 <h3 class="anchored" data-anchor-id="attenuate-the-level-of-exposure-by-reducing-the-shedding-rate-into-the-environment">Attenuate the level of exposure by reducing the shedding rate into the environment</h3>
 <p>An intervention can change a parameter over time with <a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a>. Here, sanitation reduces the shedding rate by 30% for the first half of each year, starting in 2005. The profile of the reduction over time is a Python function of the year, and the modifier multiplies the shedding rate by one minus it.</p>
-<div id="980a8b66" class="cell" data-execution_count="2">
+<div id="0488a820" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> typhoidsim <span class="im">as</span> ty</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define high-level simulation parameters</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    start    <span class="op">=</span> <span class="dv">2000</span>,          <span class="co"># Starting year</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    dur      <span class="op">=</span> ss.years(<span class="dv">10</span>),  <span class="co"># Duration of the simulation</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    dt       <span class="op">=</span> ss.weeks(<span class="dv">1</span>),   <span class="co"># Timestep of 1 week</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    verbose  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span>    <span class="op">=</span> <span class="dv">2000</span>,          <span class="co"># Starting year</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">dur</span>      <span class="op">=</span> ss.<span class="fu">years</span>(<span class="dv">10</span>),  <span class="co"># Duration of the simulation</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">dt</span>       <span class="op">=</span> ss.<span class="fu">weeks</span>(<span class="dv">1</span>),   <span class="co"># Timestep of 1 week</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span>  <span class="op">=</span> <span class="dv">0</span>,             <span class="co"># Do not print details of the run</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The population</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ppl <span class="op">=</span> ss.People(<span class="dv">50_000</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ppl <span class="op">=</span> ss.<span class="fu">People</span>(<span class="dv">50_000</span>)</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># The disease, with reduced protection per infection `tppi`,</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># initial typhoid prevalence `init_prev`, preexisting</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># population immunity `init_seroprev`, and transmission</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># only through the environment</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>typhoid <span class="op">=</span> ty.Typhoid(tppi<span class="op">=</span><span class="fl">0.1</span>, init_seroprev<span class="op">=</span><span class="fl">0.8</span>, init_prev<span class="op">=</span><span class="fl">0.001</span>, exposure2contact_rate<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>typhoid <span class="op">=</span> ty.<span class="fu">Typhoid</span>(<span class="va">tppi</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">init_seroprev</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">init_prev</span><span class="op">=</span><span class="fl">0.001</span>, <span class="va">exposure2contact_rate</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Modulates the level of CFUs in the environment by reducing the shedding rate from people to the environment,</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># using a periodic rectangular pulse</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sanitation_efficacy(year, period<span class="op">=</span><span class="fl">1.0</span>, width<span class="op">=</span><span class="fl">0.5</span>, max_efficacy<span class="op">=</span><span class="fl">0.3</span>):</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">sanitation_efficacy</span>(year, <span class="va">period</span><span class="op">=</span><span class="fl">1.0</span>, <span class="va">width</span><span class="op">=</span><span class="fl">0.5</span>, <span class="va">max_efficacy</span><span class="op">=</span><span class="fl">0.3</span>):</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The reduction in shedding: max_efficacy for the first `width` years of each `period` years """</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (year <span class="op">%</span> period <span class="op">&lt;</span> width) <span class="op">*</span> max_efficacy</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>sanitation <span class="op">=</span> ss.modify(<span class="st">'typhoid.pars.shedding_rate'</span>, multiply<span class="op">=</span><span class="kw">lambda</span> sim: <span class="dv">1</span> <span class="op">-</span> sanitation_efficacy(sim.t.now(<span class="st">'year'</span>)), start<span class="op">=</span><span class="dv">2005</span>, name<span class="op">=</span><span class="st">'sanitation'</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>sanitation <span class="op">=</span> ss.<span class="fu">modify</span>(<span class="st">'typhoid.pars.shedding_rate'</span>, <span class="va">multiply</span><span class="op">=</span><span class="kw">lambda</span> sim: <span class="dv">1</span> <span class="op">-</span> <span class="fu">sanitation_efficacy</span>(sim.t.<span class="fu">now</span>(<span class="st">'year'</span>)), <span class="va">start</span><span class="op">=</span><span class="dv">2005</span>, <span class="va">name</span><span class="op">=</span><span class="st">'sanitation'</span>)</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> ss.Sim(</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span>pars,</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    people<span class="op">=</span>ppl,</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>typhoid,</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>sanitation</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> ss.<span class="fu">Sim</span>(</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span>pars,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="va">people</span><span class="op">=</span>ppl,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="va">diseases</span><span class="op">=</span>typhoid,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>sanitation</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>sim.plot(<span class="st">'typhoid_cfu'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="st">'typhoid_cfu'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -576,20 +576,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="8892fd1e" class="cell" data-execution_count="3">
+<div id="fb6a6772" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> sim.t.yearvec</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>efficacy <span class="op">=</span> sanitation_efficacy(years)<span class="op">*</span>(years <span class="op">&gt;=</span> <span class="dv">2005</span>) <span class="co"># The profile, from the start of the intervention</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>efficacy <span class="op">=</span> <span class="fu">sanitation_efficacy</span>(years)<span class="op">*</span>(years <span class="op">&gt;=</span> <span class="dv">2005</span>) <span class="co"># The profile, from the start of the intervention</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.plot(sim.timevec, efficacy, label<span class="op">=</span><span class="st">'Efficacy profile'</span>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>plt.plot(sim.timevec, <span class="dv">1</span> <span class="op">-</span> efficacy, label<span class="op">=</span><span class="st">'Relative shedding rate'</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">figure</span>()</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(sim.timevec, efficacy, <span class="va">label</span><span class="op">=</span><span class="st">'Efficacy profile'</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">plot</span>(sim.timevec, <span class="dv">1</span> <span class="op">-</span> efficacy, <span class="va">label</span><span class="op">=</span><span class="st">'Relative shedding rate'</span>)</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.axvline(x<span class="op">=</span>ss.date(<span class="dv">2005</span>), color<span class="op">=</span><span class="st">'k'</span>, ls<span class="op">=</span><span class="st">'--'</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Seasonal shedding reduction'</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">axvline</span>(<span class="va">x</span><span class="op">=</span>ss.<span class="fu">date</span>(<span class="dv">2005</span>), <span class="va">color</span><span class="op">=</span><span class="st">'k'</span>, <span class="va">ls</span><span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">title</span>(<span class="st">'Seasonal shedding reduction'</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">legend</span>()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">show</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -725,6 +725,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -741,6 +763,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };
