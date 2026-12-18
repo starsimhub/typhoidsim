@@ -1,44 +1,40 @@
-# Test that docs build successfully on pushes to main
-# and PRs targeting main.
+# --- Settings for this repo. The rest of this file is the same in every Starsim model, so change it in all of them or none
+name: Test Typhoidsim docs
+env:
+  PYTHON: "3.12"
+  PACKAGE: typhoidsim # Import name, imported once before rendering so font caches etc. don't end up in notebook output
+  INSTALL: pip install -e . -r docs/requirements.txt # Install the package and what the docs need
+# --- End of settings
 
-name: Test docs
-
+# Builds the docs for every PR, without publishing them; publish_docs.yaml publishes them on every merge to main
 on:
-  push:
-    branches:
-      - main
   pull_request:
-    branches:
-      - main
   workflow_dispatch:
+
+concurrency: # A new push to a PR cancels its earlier run
+  group: test-docs-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    name: Render
-    timeout-minutes: 15
+    name: Build
     runs-on: ubuntu-latest
-
+    timeout-minutes: 30
     steps:
-    - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON }}
+      - name: Install
+        run: ${{ env.INSTALL }}
+      - name: Import the package once
+        run: python -c "import $PACKAGE"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Add the quartodoc extension
+        working-directory: docs
+        run: quarto add machow/quartodoc --no-prompt
+      - name: Build the docs
+        working-directory: docs
+        run: ./render
 
-    - name: Set up Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: "3.12"
-
-    - name: Install Typhoidsim
-      run: pip install -e .
-
-    - name: Install docs requirements
-      run: pip install -r docs/requirements.txt
-
-    - name: Set up Quarto
-      uses: quarto-dev/quarto-actions/setup@v2
-
-    - name: Install Quarto interlinks
-      working-directory: ./docs
-      run: quarto add machow/quartodoc --no-prompt
-
-    - name: Render docs
-      working-directory: ./docs
-      run: ./render
+# --- Extra jobs for this repo (none). Anything below this line is ignored when checking the file against the others
