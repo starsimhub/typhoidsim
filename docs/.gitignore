@@ -16,3 +16,6 @@ objects.inv
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Quarto extensions, installed by the docs workflows (quarto add sciris/quartopydoc)
+_extensions/

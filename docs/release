@@ -69,6 +69,30 @@ if [ -n "$pypi_workflow" ]; then
   [ "$status" = 404 ] || fail "could not check PyPI (HTTP status $status)"
 fi
 
+# Check that the tests (and docs, if published) passed on GitHub on this commit, waiting for them if they're still running
+needs_pass() {
+  local workflow=$1 waited=0 state
+  while true; do
+    state=$(gh run list --repo "$repo" --workflow "$workflow" --commit "$commit" --json status,conclusion --jq '
+      if any(.[]; .conclusion == "success") then "passed"
+      elif any(.[]; .status != "completed") then "running"
+      elif length == 0 then "none"
+      else "failed" end') || fail "could not check $workflow on GitHub"
+    case $state in
+      passed) echo "$workflow passed on this commit."; return;;
+      failed) fail "$workflow did not pass on this commit (see https://github.com/$repo/actions/workflows/$workflow)";;
+      none) [ $waited -lt 300 ] || fail "$workflow has not run on this commit";; # Give a run started by the same merge time to appear
+    esac
+    [ $waited -lt 3600 ] || fail "$workflow was still running after an hour"
+    [ $waited -gt 0 ] || echo "Waiting for $workflow to finish on this commit..."
+    sleep 30
+    waited=$((waited + 30))
+  done
+}
+needs_pass "$(cd .github/workflows && ls tests.y*ml)"
+docs_workflow=$(cd .github/workflows && ls publish_docs.y*ml 2>/dev/null || true)
+[ -z "$docs_workflow" ] || needs_pass "$docs_workflow"
+
 # Say what will happen
 cat <<END
 Ready to release $name $version, from $(git log -1 --format='%h "%s"').

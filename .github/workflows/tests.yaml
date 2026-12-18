@@ -14,9 +14,9 @@ on:
     - cron: "0 0 * * *" # Every night at midnight UTC, on main
   workflow_dispatch:
 
-concurrency: # A new push to a PR cancels its earlier run
+concurrency: # A new push to a PR cancels its earlier run; runs on main all finish, since a release needs them to pass
   group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:

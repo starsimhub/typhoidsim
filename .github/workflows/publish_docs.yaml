@@ -33,10 +33,10 @@ jobs:
         run: ${{ env.INSTALL }}
       - name: Import the package once
         run: python -c "import $PACKAGE"
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Add the quartodoc extension
+      - uses: sciris/quarto-cli/.github/actions/setup@main # Sciris's Quarto, which renders in parallel (--jobs), as Starsim's docs do
+      - name: Add quartopydoc's Quarto extensions (interlinks, authorship)
         working-directory: docs
-        run: quarto add machow/quartodoc --no-prompt
+        run: quarto add sciris/quartopydoc --no-prompt
       - name: Build and publish the docs
         working-directory: docs
         run: |
