@@ -12,7 +12,6 @@ from . import defaults as tyd
 from . import ingest as tyi
 from . import utils as tyu
 
-ss_float_ = ss.dtypes.float
 ss_int_ = ss.dtypes.int
 
 __all__ = ["CommunityNet", "HouseholdNet"]
@@ -64,6 +63,7 @@ class CommunityNet(ss.DynamicNetwork):
         return
 
     def init_post(self, add_pairs=True):
+        super().init_post(add_pairs=False)
         self.get_age_groups()
         if add_pairs:
             self.add_pairs()
@@ -140,9 +140,8 @@ class CommunityNet(ss.DynamicNetwork):
 
         p1, p2 = self.get_contacts(born)
 
-        beta = np.ones(len(p1), dtype=ss_float_)
         dur = np.full(len(p1), self.pars.dur.value)
-        self.append(p1=p1, p2=p2, beta=beta, dur=dur)
+        self.append(p1=p1, p2=p2, dur=dur) # Each edge's weight is 1
         return
 
     def step(self):
@@ -231,14 +230,10 @@ class HouseholdNet(ss.DynamicNetwork):
         self.define_pars(
             n_contacts=ss.constant(10),
             location=None,
-            dur=20, # TODO SOON: ss.years(20) # average duration of a household in years
+            dur=ss.years(20), # Average duration of a household
         )
         self.update_pars(pars, **kwargs)
         self.dist = ss.Dist(distname='HouseholdNet')  # Default RNG
-        return
-
-    def init_post(self):
-        self.add_pairs()
         return
 
     @staticmethod
@@ -298,14 +293,13 @@ class HouseholdNet(ss.DynamicNetwork):
         number_of_contacts = sc.randround(number_of_contacts / 2).astype(ss_int_)  # One-way contacts
 
         p1, p2 = self.get_contacts(born.uids, number_of_contacts)
-        beta = np.ones(len(p1), dtype=ss_float_)
 
         if isinstance(self.pars.dur, ss.Dist):
             dur = self.pars.dur.rvs(p1)
         else:
-            dur = np.full(len(p1), self.pars.dur)
+            dur = np.full(len(p1), self.pars.dur.to_dt() if isinstance(self.pars.dur, ss.Duration) else self.pars.dur) # In steps
 
-        self.append(p1=p1, p2=p2, beta=beta, dur=dur)
+        self.append(p1=p1, p2=p2, dur=dur) # Each edge's weight is 1
         return
 
     def make_households(self):

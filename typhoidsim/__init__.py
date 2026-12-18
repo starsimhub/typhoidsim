@@ -1,14 +1,12 @@
-from .calibration import *
+# Last verified on: Starsim 4.0.1 (101053a0)
+
 from .defaults import *
 from .distributions import *
-from .environment import *
 from .immunity import *
 from .interventions import *
 from .ingest import *
 from .monitors import *
 from .networks import *
-from .products import *
-from .patterns import *
 from .settings import *
 from .typhoid import *
 from .utils import *

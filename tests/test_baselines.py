@@ -9,16 +9,14 @@ import typhoidsim as ty
 
 baseline_filename = sc.thisdir(__file__, 'baseline.json')
 benchmark_filename = sc.thisdir(__file__, 'benchmark.json')
-parameters_filename = sc.thisdir(ss.__file__, 'regression',
-                                 f'pars_v{ss.__version__}.json')
 sc.options(interactive=False)  # Assume not running interactively
 
 # Define the parameters
 pars = sc.objdict(
     n_agents=10e3,             # Number of agents
     start=2000,                # Starting year
-    dur=2,                # Number of years to simulate
-    dt=1.0/ty.days_per_year,   # Timestep of 1 day, expressed in years
+    stop=2002,                 # End year
+    dt=ss.days(1),             # Timestep of 1 day
     verbose=0,                 # Don't print details of the run
     rand_seed=2,               # Set a non-default seed
 )
@@ -29,11 +27,10 @@ def make_sim(run=False):
     Define a default simulation for testing the baseline. If run directly (not
     via pytest), also plot the sim by default.
     """
-    diseases = [ty.Typhoid()]
-    networks = [ss.RandomNet({'n_contacts': 1})]
-    demographics = [ty.EnvironmentalPool()]
+    diseases = [ty.Typhoid()] # With the environmental route
+    networks = [ss.RandomNet(n_contacts=1)]
 
-    sim = ss.Sim(pars=pars, networks=networks, demographics=demographics, diseases=diseases)
+    sim = ss.Sim(pars=pars, networks=networks, diseases=diseases)
 
     # Optionally run and plot
     if run:
@@ -78,8 +75,8 @@ def test_baseline():
     return new
 
 
-def test_benchmark(do_save=False, repeats=1, verbose=True):
-    """ Compare benchmark performance """
+def test_benchmark(do_save=False, repeats=1, cpu_repeats=5, verbose=True):
+    """ Compare benchmark performance (update_baseline uses more repeats, for the saved benchmark) """
 
     if verbose: print('Running benchmark...')
     try:
@@ -102,7 +99,7 @@ def test_benchmark(do_save=False, repeats=1, verbose=True):
         Greater than 1 implies better performance than the reference CPU,
         less than 1 implies lower performance.
         """
-        local_baseline_performance = ty.test_cpu_performance()
+        local_baseline_performance = ty.test_cpu_performance(bl_repeats=cpu_repeats)
         ratio = reference / local_baseline_performance
         return ratio
 
@@ -142,8 +139,9 @@ def test_benchmark(do_save=False, repeats=1, verbose=True):
     },
         'parameters': {
             'n_agents': sim.pars.n_agents,
-            'dur': sim.pars.dur,
-            'dt': sim.pars.dt,
+            'start': sim.pars.start,
+            'stop': sim.pars.stop,
+            'dt': str(sim.pars.dt),
         },
         'cpu_performance': ratio,
     }

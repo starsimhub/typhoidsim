@@ -7,4 +7,4 @@ Run this script to regenerate the baseline.
 import test_baselines as tb
 
 tb.save_baseline()
-tb.test_benchmark(do_save=True, repeats=5)
+tb.test_benchmark(do_save=True, repeats=5, cpu_repeats=50)
