@@ -3,7 +3,7 @@
 All notable changes to the codebase are documented in this file. Changes that may result in differences in model output, or are required in order to run an old parameter set with the current version, are flagged with the term "Regression information".
 
 
-## Version 2.0.0 (2026-12-10)
+## Version 1.1.0 (2026-12-10)
 - Ported the codebase from Starsim v3 to Starsim v4 (`starsim>=4.0.1`).
 - `ty.Typhoid` is a declared disease: its states (`unexposed`, `susceptible`, `prepatent`, `acute`, `subclinical`, `chronic`, `recovered`) and transitions are written in the class, parameters are given by keyword (e.g. `ty.Typhoid(tppi=0.1, init_prev=0.001)`) as numbers or typed values rather than distributions, and the results are named after the states and transitions (e.g. `typhoid.infections`, `typhoid.contact`, `typhoid.environment`, `typhoid.onset.acute`).
 - The environment is part of the disease: `ty.EnvironmentalPool` is removed, and its CFUs are the result `typhoid.cfu`, with parameters `shedding_rate`, `decay_rate`, `env_rel_trans`, and `teer`. `exposure2contact_rate=0` switches off contact transmission and `teer=0` environmental transmission; with no network, contact transmission is homogeneous mixing.
